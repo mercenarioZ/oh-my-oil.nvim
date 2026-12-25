@@ -321,6 +321,31 @@ M.open_float = function(dir, opts, cb)
     })
   )
 
+  table.insert(
+    autocmds,
+    vim.api.nvim_create_autocmd("VimResized", {
+      desc = "Resize floating oil window",
+      group = "Oil",
+      callback = function()
+        if not vim.api.nvim_win_is_valid(winid) then
+          return
+        end
+
+        vim.api.nvim_win_set_config(winid, layout.get_fullscreen_win_opts())
+
+        local preview_win = util.get_preview_win()
+        if preview_win then
+          local root_dim, preview_dim =
+            layout.split_window(winid, config.float.preview_split, config.float.padding)
+          root_dim.relative = "editor"
+          preview_dim.relative = "editor"
+          vim.api.nvim_win_set_config(winid, root_dim)
+          vim.api.nvim_win_set_config(preview_win, preview_dim)
+        end
+      end,
+    })
+  )
+
   vim.cmd.edit({ args = { util.escape_filename(parent_url) }, mods = { keepalt = true } })
   -- :edit will set buflisted = true, but we may not want that
   if config.buf_options.buflisted ~= nil then
