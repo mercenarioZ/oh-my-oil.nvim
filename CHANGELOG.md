@@ -10,6 +10,13 @@ initial import but never released, so its changes first ship in 0.2.0. The
 history of everything this fork inherits from oil.nvim up to v2.16.0 lives in
 the [upstream changelog](https://github.com/stevearc/oil.nvim/blob/master/CHANGELOG.md).
 
+## [0.2.2](https://github.com/mercenarioZ/oh-my-oil.nvim/compare/v0.2.1...v0.2.2) (2026-12-25)
+
+
+### Bug Fixes
+
+* resize float when the editor is resized ([4ca1e60](https://github.com/mercenarioZ/oh-my-oil.nvim/commit/4ca1e604e1e19ac4bf39683bddc81418aefc3480))
+
 ## [Unreleased]
 
 ## [0.2.1] - 2026-10-04
