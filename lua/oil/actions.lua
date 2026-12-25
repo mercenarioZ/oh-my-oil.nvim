@@ -428,6 +428,35 @@ M.yank_entry = {
   },
 }
 
+M.show_last_commit = {
+  desc = "Show the last commit of the entry under the cursor",
+  callback = function()
+    local entry = oil.get_cursor_entry()
+    local dir = oil.get_current_dir()
+
+    if not entry or not dir then
+      return
+    end
+
+    local cmd = { "git", "log", "-1", "--format=%h %an, %ar%n%n%s", "--", entry.name }
+    vim.system(
+      cmd,
+      { cwd = dir, text = true },
+      vim.schedule_wrap(function(res)
+        local text = vim.trim(res.stdout or "")
+        if res.code ~= 0 or text == "" then
+          text = "No commits found"
+        end
+
+        vim.lsp.util.open_floating_preview(vim.split(text, "\n"), "", {
+          border = "rounded",
+          focus_id = "oil_last_commit",
+        })
+      end)
+    )
+  end,
+}
+
 M.copy_entry_path = {
   desc = "Yank the filepath of the entry under the cursor to a register",
   deprecated = true,

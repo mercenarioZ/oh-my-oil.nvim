@@ -93,6 +93,8 @@ CONFIG                                                                *oil-confi
         ["gx"] = "actions.open_external",
         ["g."] = { "actions.toggle_hidden", mode = "n" },
         ["g\\"] = { "actions.toggle_trash", mode = "n" },
+
+        ["K"] = { "actions.show_last_commit", mode = "n" },
       },
       -- Set to false to disable all of the above keymaps
       use_default_keymaps = true,
@@ -837,6 +839,9 @@ send_to_qflist                                            *actions.send_to_qflis
 
 show_help                                                      *actions.show_help*
     Show default keymaps
+
+show_last_commit                                        *actions.show_last_commit*
+    Show the last commit of the entry under the cursor
 
 toggle_hidden                                              *actions.toggle_hidden*
     Toggle hidden files and directories
