@@ -10,6 +10,13 @@ initial import but never released, so its changes first ship in 0.2.0. The
 history of everything this fork inherits from oil.nvim up to v2.16.0 lives in
 the [upstream changelog](https://github.com/stevearc/oil.nvim/blob/master/CHANGELOG.md).
 
+## [0.3.0](https://github.com/mercenarioZ/oh-my-oil.nvim/compare/v0.2.2...v0.3.0) (2026-12-25)
+
+
+### Features
+
+* show last commit on K ([9c5b8b8](https://github.com/mercenarioZ/oh-my-oil.nvim/commit/9c5b8b8318811aac483dcb034c43bf6ce3d97cdd))
+
 ## [0.2.2](https://github.com/mercenarioZ/oh-my-oil.nvim/compare/v0.2.1...v0.2.2) (2026-12-25)
 
 
