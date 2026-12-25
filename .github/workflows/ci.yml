@@ -57,8 +57,6 @@ jobs:
     steps:
       - uses: googleapis/release-please-action@v5
         id: release
-        with:
-          release-type: simple
       - uses: actions/checkout@v6
       - name: Update stable tag
         if: ${{ steps.release.outputs.release_created }}
