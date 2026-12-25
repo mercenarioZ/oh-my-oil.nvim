@@ -24,8 +24,6 @@ the [upstream changelog](https://github.com/stevearc/oil.nvim/blob/master/CHANGE
 
 * resize float when the editor is resized ([4ca1e60](https://github.com/mercenarioZ/oh-my-oil.nvim/commit/4ca1e604e1e19ac4bf39683bddc81418aefc3480))
 
-## [Unreleased]
-
 ## [0.2.1] - 2026-10-04
 
 ### Fixed
